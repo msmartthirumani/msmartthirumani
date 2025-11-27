@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<head>
+  <title>M.S-MART</title>
+  <link rel="stylesheet" href="style.css" />
+    <style>
+    body{border: 5px solid black; margin: 20px; padding: 20px;}
+    body { background-color: #f5fff0; font-family: Arial, sans-serif; margin: 0; }
+    header { background-color: #56af4c; color: #fff; padding: 20px; text-align: center; }
+    footer { background-color: #4c75af; color: #fff; text-align: center; padding: 10px; margin-top: 30px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    nav { background: #e9f7e9; padding: 10px; text-align: center; border-bottom: 1px solid #d0e6d0; position: sticky; top: 0; z-index: 10; }
+    nav a { color: #1c5f2b; text-decoration: none; margin: 0 8px; font-weight: bold; }
+    nav a.active { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 160px; object-fit: cover; background: #f0f0f0; }
+    .card .content { padding: 12px; }
+    .card h5 { margin: 0 0 6px; font-size: 16px; color: #333; }
+    .card p { margin: 0 0 10px; color: #444; }
+    .card .price { font-weight: bold; color: #1c5f2b; }
+    button { cursor: pointer; background: #4CAF50; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; }
+    button.secondary { background: #1c5f2b; }
+    button.disabled { background: #aaa; cursor: not-allowed; }
+    .cart-panel { border: 1px solid #dfe6df; background: #fff; border-radius: 8px; padding: 12px; margin-top: 20px; }
+    .cart-panel h3 { margin-top: 0; }
+    .cart-items { list-style: none; padding: 0; margin: 0; }
+    .cart-items li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; }
+    .cart-summary { display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold; }
+    .cart-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .hero img { width: 100%; border-radius: 12px; height: 280px; object-fit: cover; }
+    .badge { display: inline-block; background: #dcefdc; color: #1c5f2b; padding: 2px 8px; border-radius: 999px; font-size: 12px; margin-left: 6px; }
+    .note { font-size: 14px; color: #333; }
+    </style>
+</head>
+<body>
+<header>
+  <h1>MS-MART<br>Fresh, local, and affordable — Serving Tirumani.</h1>
+  <p>Special Offers: Weekly discounts on selected items. Limited stock.</p>
+</header>
+<div class="page" class="hero">
+    <div>
+      <h2>Welcome to M.S-MART<strong><span class="badge">WhatsApp orders accepted with online bill</span></strong><br>We offer fresh and good products at wholesale rates.<strong><span class="badge">Minimum order for delivery: ₹300.Pay on Delivery (Cash/UPI).</span></strong></h1>
+      <h3><strong><span class="badge">PRO. : MADHU SALLAGUNDLA</span></strong></h3>
+            <P><strong><span class="badge">1 DAY DELIVERY IS OUR SPECIALITY</span></strong></P>
+      </div>
+  </div>
+  <div class="cart-panel">
+    <h3>Your Cart Items</h3>
+    <ul id="cartItems" class="cart-items"></ul>
+    <div class="cart-summary"><span>Total ₹<span id="cartTotal">0</span></span>
+       <p id="minNote" class="note"></p>
+        <div class="cart-actions">
+          <button id="checkoutBtn" onclick="checkoutCOD()">Checkout (Pay on Delivery)</button>
+          <button class="secondary" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+  </div>
+<header><h1>Beverages & Cold Drinks</h1></header>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="sprite 1L" />
+      <div class="content">
+        <h5>SPRITE 1L</h5>
+        <p class="price">₹60</p>
+        <button onclick="addToCart('sprite 1L', 60)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="bindu 1L" />
+      <div class="content">
+        <h5>Bindu 1L</h5>
+        <p class="price">₹90</p>
+        <button onclick="addToCart('bindu 1L', 90)">Add to Cart</button>
+      </div>
+    </div>
+       <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Mineral Water 2L" />
+      <div class="content">
+        <h5>Mineral Water 2L</h5>
+        <p class="price">₹40</p>
+        <button onclick="addToCart('Mineral Water 2L', 40)">Add to Cart</button>
+      </div>
+       </div>
+       <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Energy Drink 250ml" />
+      <div class="content">
+        <h5>Energy Drink 250ml</h5><p class="price">₹70</p>
+        <button onclick="addToCart('Energy Drink 250ml', 70)">Add to Cart</button>
+      </div>
+       </div>
+    </div>
+</div>
+</div>
+<header><h1>Groceries</h1></header>
+<div class="container">
+    <div class="grid">
+      <div class="card">
+        <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Wheat Flour 5kg" />
+        <div class="content">
+         <h5>Wheat Flour 5kg</h5>
+         <p class="price">₹220</p>
+         <button onclick="addToCart('Wheat Flour 5kg', 220)">Add to Cart</button>
+       </div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Toor Dal 1kg" />
+        <div class="content">
+          <h5>Toor Dal 1kg</h5>
+           <p class="price">₹150</p>
+          <button onclick="addToCart('Toor Dal 1kg', 150)">Add to Cart</button>
+       </div>
+    </div>
+    <div class="card">
+    <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Sunflower Oil 1L" />
+      <div class="content">
+        <h5>Sunflower Oil 1L</h5>
+        <p class="price">₹130</p>
+        <button onclick="addToCart('Sunflower Oil 1L', 130)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+<header><h1>Snacks & Packaged Foods</h1></header>
+<div class="container" >
+  <div class="grid" >
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Biscuits 200g" />
+      <div class="content">
+        <h5>Biscuits 200g</h5>
+        <p class="price">₹30</p>
+        <button onclick="addToCart('Biscuits 200g', 30)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Chips 150g" />
+      <div class="content">
+        <h5>Chips 150g</h5>
+        <p class="price">₹50</p>
+        <button onclick="addToCart('Chips 150g', 50)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Chocolate 100g" />
+      <div class="content">
+        <h5>Chocolate 100g</h5>
+        <p class="price">₹80</p>
+        <button onclick="addToCart('Chocolate 100g', 80)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Instant Noodles pack" />
+      <div class="content">
+        <h5>Instant Noodles pack</h5>
+        <p class="price">₹25</p>
+        <button onclick="addToCart('Instant Noodles pack', 25)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+<header><h1>Household Essentials</h1></header>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Detergent 1kg" />
+      <div class="content">
+        <h5>Detergent 1kg</h5>
+        <p class="price">₹110</p>
+        <button onclick="addToCart('Detergent 1kg', 110)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Bath Soap pack" />
+      <div class="content">
+        <h5>Bath Soap pack</h5>
+        <p class="price">₹70</p>
+        <button onclick="addToCart('Bath Soap pack', 70)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Floor Cleaner 1L" />
+      <div class="content">
+        <h5>Floor Cleaner 1L</h5>
+        <p class="price">₹150</p>
+        <button onclick="addToCart('Floor Cleaner 1L', 150)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="C:\Users\batta\OneDrive\Pictures\Camera Roll\smart.jpg" alt="Toilet Brush" />
+      <div class="content">
+        <h5>Toilet Brush</h5>
+        <p class="price">₹90</p>
+        <button onclick="addToCart('Toilet Brush', 90)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+<header><h1>Contact Us</h1></header>
+<div class="container">
+  <h3>Store details: </h3>
+  <p><strong>Address:</strong> Tirumani, near HITACHI ATM, 572136</p>
+  <p><strong>Phone/WhatsApp:</strong> +91 7975720093, +91 9663116520</p>
+  <p><strong>Email:</strong> Msmart@gmail.com</p>
+  <strong><bold><span class="badge">DEVELOPED BY: BATTA SUBASH</span></bold></strong>
+  <h3>Quick order via WhatsApp</h3>
+  <p>Click below to place an order. Add products to your cart first (from any category page).</p>
+    <button onclick="checkoutCOD()">Checkout Cart via WhatsApp</button>
+</div>
+<footer><p>2025 © MS-MART<br><strong>Address:</strong> Tirumani, near HITACHI ATM, 527136<strong>Contact:</strong> +91 7975720093</p></footer>
+<script src="script.js"></script>
+<script>
+const MIN_ORDER = 300; //min order value
+const WHATSAPP_NUMBER = "917975720093"; 
+function getCart() {
+  const data = localStorage.getItem("cart");
+  return data ? JSON.parse(data) : [];
+}
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartUI();
+}
+function addToCart(name, price) {
+  const cart = getCart();
+  cart.push({ name, price });
+  saveCart(cart);
+  alert(`Added: ${name} — ₹${price}`);
+}
+function removeFromCart(index) {
+  const cart = getCart();
+  cart.splice(index, 1);
+  saveCart(cart);
+}
+function clearCart() {
+ localStorage.removeItem("cart");
+  updateCartUI();
+}
+function cartTotal() {
+  return getCart().reduce((sum, item) => sum + Number(item.price || 0), 0);
+}
+function updateCartUI() {
+  const list = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  const minNote = document.getElementById("minNote");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+  if (!list || !totalEl) return; 
+  const cart = getCart();
+  list.innerHTML = cart
+    .map(
+      (item, i) =>
+        `<li><span>${item.name}</span><span>₹${item.price}</span> <button onclick="removeFromCart(${i})">Remove</button></li>`
+    )
+    .join("");
+  const total = cartTotal();
+  totalEl.textContent = total;
+  if (minNote) {
+    minNote.textContent =
+      total < MIN_ORDER
+        ? `Minimum order ₹${MIN_ORDER} — add ₹${MIN_ORDER - total} more to enable checkout`
+        : `Eligible for Pay on Delivery`;
+  }
+  if (checkoutBtn) {
+    if (total < MIN_ORDER || cart.length === 0) {
+      checkoutBtn.classList.add("disabled");
+      checkoutBtn.disabled = true;
+    } else {
+      checkoutBtn.classList.remove("disabled");
+      checkoutBtn.disabled = false;
+    }
+  }
+}
+function checkoutCOD() {
+  const cart = getCart();
+  const total = cartTotal();
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+  if (total < MIN_ORDER) {
+    alert(`Minimum order is ₹${MIN_ORDER}. Please add more items.`);
+    return;
+  }
+  const text =
+    "SGS-STORE ORDER:\n" +
+    cart.map((i) => `• ${i.name} — ₹${i.price}`).join("\n") +
+    `\nTotal: ₹${total}\nPayment: Pay on Delivery\nName:\nAddress:\nPhone:`;
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+document.addEventListener("DOMContentLoaded", updateCartUI);
+</script>
+</body>
+</html>
+   
